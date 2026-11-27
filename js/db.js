@@ -112,3 +112,57 @@ export function hoyISO() {
   const d = new Date();
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
+
+// ---------- Amistades e invitaciones (fase 3) ----------
+const CLAVE_INVITACION = 'vuelvo_invitacion_pendiente';
+
+export function guardarInvitacionPendiente(codigo) { localStorage.setItem(CLAVE_INVITACION, codigo); }
+export function leerInvitacionPendiente() { return localStorage.getItem(CLAVE_INVITACION); }
+export function borrarInvitacionPendiente() { localStorage.removeItem(CLAVE_INVITACION); }
+
+// Devuelve mi invitación vigente (le quedan más de 7 días) o crea una nueva.
+export async function miInvitacion() {
+  const usuario = await usuarioActual();
+  const enUnaSemana = new Date(Date.now() + 7 * 86400000).toISOString();
+  const r = await supabase.from('invitaciones').select('*')
+    .eq('creador', usuario.id).gt('caduca', enUnaSemana)
+    .order('creada', { ascending: false }).limit(1);
+  const existentes = comprobar(r, 'No se ha podido preparar tu invitación.');
+  if (existentes.length) return existentes[0];
+  const nueva = await supabase.from('invitaciones').insert({}).select().single();
+  return comprobar(nueva, 'No se ha podido crear tu invitación.');
+}
+
+export function enlaceInvitacion(codigo) {
+  return `${location.origin}${location.pathname}#/invitacion/${codigo}`;
+}
+
+export async function verInvitacion(codigo) {
+  const r = await supabase.rpc('ver_invitacion', { p_codigo: codigo });
+  const filas = comprobar(r, 'No se ha podido leer la invitación.');
+  return filas[0] || null;
+}
+
+export async function aceptarInvitacion(codigo) {
+  const { data, error } = await supabase.rpc('aceptar_invitacion', { p_codigo: codigo });
+  if (error) {
+    const m = error.message || '';
+    if (m.includes('PROPIA')) throw new Error('Esta invitación es tuya. Compártela con tus amistades.');
+    if (m.includes('CADUCADA')) throw new Error('Esta invitación ha caducado. Pide un enlace nuevo.');
+    if (m.includes('NO_EXISTE')) throw new Error('Esta invitación no existe. Revisa el enlace.');
+    console.error(error);
+    throw new Error('No se ha podido aceptar la invitación.');
+  }
+  return data; // nombre de quien invitó
+}
+
+export async function misAmistades() {
+  return comprobar(await supabase.rpc('mis_amistades'), 'No se han podido leer tus amistades.');
+}
+
+export async function quitarAmistad(otroId) {
+  const usuario = await usuarioActual();
+  const [a, b] = [usuario.id, otroId].sort();
+  const r = await supabase.from('amistades').delete().eq('usuario_a', a).eq('usuario_b', b);
+  comprobar(r, 'No se ha podido quitar la amistad.');
+}

@@ -1,13 +1,20 @@
 import { supabase, urlDeVuelta } from '../supabase.js';
-import { pintar, aviso, logo } from '../ui.js';
+import { pintar, aviso, logo, avatar, escapar } from '../ui.js';
 import { GOOGLE_ACTIVADO, CODIGO_ACTIVADO } from '../config.js';
 
-export function pantallaLogin() {
+// invitacion: { nombre, foto_url } si se llega desde un enlace de invitación.
+export function pantallaLogin({ invitacion = null } = {}) {
   const app = pintar(`
     <section class="pantalla centrada">
-      ${logo}
-      <h1>Vuelvo</h1>
-      <p class="lema">Entérate de quién vuelve al pueblo y coincidid.</p>
+      ${invitacion ? `
+        ${avatar(invitacion, 80)}
+        <h1>${escapar(invitacion.nombre || 'Alguien')} te invita a Vuelvo</h1>
+        <p class="lema">Entra para aceptar la invitación y ver cuándo coincidís en el pueblo.</p>
+      ` : `
+        ${logo}
+        <h1>Vuelvo</h1>
+        <p class="lema">Entérate de quién vuelve al pueblo y coincidid.</p>
+      `}
 
       <form id="form-email" class="tarjeta">
         <label for="email">Tu email</label>

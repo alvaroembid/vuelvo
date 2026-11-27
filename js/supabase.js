@@ -11,6 +11,10 @@ export const supabase = configurado
   : null;
 
 // Dirección a la que vuelve el usuario tras el enlace mágico o Google.
+// Si hay una invitación pendiente, viaja en la dirección (?inv=...) por si el
+// enlace del email se abre en otro navegador del móvil.
 export function urlDeVuelta() {
-  return window.location.origin + window.location.pathname;
+  const base = window.location.origin + window.location.pathname;
+  const inv = localStorage.getItem('vuelvo_invitacion_pendiente');
+  return inv ? `${base}?inv=${encodeURIComponent(inv)}` : base;
 }

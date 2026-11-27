@@ -51,8 +51,9 @@ export async function pantallaInicio() {
       <div class="tarjeta proximamente">
         ${logo}
         <div>
-          <h2>Tus amistades, muy pronto</h2>
-          <p class="nota">Cuando invites a tus amistades, aquí verás quién vuelve a ${escapar(pueblos.map((p) => p.nombre).join(', '))} y alrededores, y cuándo coincidís.</p>
+          <h2>Invita a tus amistades</h2>
+          <p class="nota">Pronto verás aquí quién vuelve a ${escapar(pueblos.map((p) => p.nombre).join(', '))} y alrededores, y cuándo coincidís.</p>
+          <a href="#/amistades" class="boton boton-pequeno">Invitar</a>
         </div>
       </div>
     </section>
