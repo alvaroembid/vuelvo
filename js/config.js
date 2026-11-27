@@ -1,0 +1,13 @@
+// Datos de conexión con Supabase (proyecto "vuelvo", región Europa).
+// La clave "publishable" es pública por diseño: la seguridad real
+// la ponen las reglas Row Level Security de la base de datos.
+// NUNCA pongas aquí la clave "secret" / "service_role".
+export const SUPABASE_URL = 'https://ddabtlsfhbzqmyvzzboh.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_5Bz2e693xbi4jT6cmD66ow_TByEGau3';
+
+// Se pone a true cuando "Entrar con Google" esté configurado en Supabase.
+export const GOOGLE_ACTIVADO = true;
+
+// Se pone a true cuando el email de acceso incluya el código de 6 cifras
+// (requiere configurar un servicio de correo propio en Supabase).
+export const CODIGO_ACTIVADO = false;
