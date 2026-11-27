@@ -6,6 +6,7 @@ import { pantallaPerfil } from './screens/perfil.js';
 import { pantallaFechas, pantallaEditarFecha } from './screens/fechas.js';
 import { pantallaAmistades } from './screens/amistades.js';
 import { pantallaInvitacion } from './screens/invitacion.js';
+import { pantallaPrivacidad } from './screens/privacidad.js';
 import { guardarInvitacionPendiente, leerInvitacionPendiente, verInvitacion } from './db.js';
 
 let sesionActual = null;
@@ -17,6 +18,8 @@ async function enrutar() {
 
   // Enlace de invitación: se recuerda el código aunque aún no haya sesión.
   if (partes[0] === 'invitacion' && partes[1]) guardarInvitacionPendiente(partes[1]);
+
+  if (partes[0] === 'privacidad') return pantallaPrivacidad({ conSesion: !!sesionActual });
 
   if (!sesionActual) {
     const codigo = leerInvitacionPendiente();
@@ -44,6 +47,12 @@ async function enrutar() {
     default: return pantallaInicio();
   }
 }
+
+// Android/Chrome: guardamos el aviso de "Instalar" para ofrecerlo desde el perfil.
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  window.__avisoInstalar = e;
+});
 
 async function arrancar() {
   if (!configurado) {

@@ -40,6 +40,7 @@ export function pantallaLogin({ invitacion = null } = {}) {
       </button>
 
       <p id="mensaje" class="aviso" hidden></p>
+      <p class="nota pie-legal">Al entrar aceptas el <a href="#/privacidad">aviso de privacidad</a>. Solo tus amistades verán tus fechas.</p>
     </section>
   `);
 

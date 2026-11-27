@@ -8,12 +8,23 @@
   <link rel="icon" href="icons/icono-32.png" sizes="32x32" />
   <link rel="icon" href="icons/icono-192.png" sizes="192x192" />
   <link rel="apple-touch-icon" href="icons/icono-180.png" />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Vuelvo" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Entérate de quién vuelve al pueblo y coincidid." />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
 </head>
 <body>
   <main id="app" aria-live="polite">
     <p class="cargando">Cargando…</p>
   </main>
   <script type="module" src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

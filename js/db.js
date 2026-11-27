@@ -184,3 +184,17 @@ export async function leerDatosAmistades(ids) {
     pueblos: comprobar(p, 'No se han podido leer los pueblos de tus amistades.'),
   };
 }
+
+// ---------- Borrar cuenta (fase 5, RGPD) ----------
+// Borra las fotos de la persona y después su usuario (lo demás se borra en cascada).
+export async function borrarMiCuenta() {
+  const usuario = await usuarioActual();
+  const { data: fotos } = await supabase.storage.from('fotos').list(usuario.id, { limit: 100 });
+  if (fotos?.length) {
+    await supabase.storage.from('fotos').remove(fotos.map((f) => `${usuario.id}/${f.name}`));
+  }
+  const { error } = await supabase.rpc('borrar_mi_cuenta');
+  if (error) { console.error(error); throw new Error('No se ha podido borrar la cuenta. Inténtalo de nuevo.'); }
+  borrarInvitacionPendiente();
+  await supabase.auth.signOut();
+}

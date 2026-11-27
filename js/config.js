@@ -11,3 +11,7 @@ export const GOOGLE_ACTIVADO = true;
 // Se pone a true cuando el email de acceso incluya el código de 6 cifras
 // (requiere configurar un servicio de correo propio en Supabase).
 export const CODIGO_ACTIVADO = false;
+
+// Email de contacto para temas de privacidad (aparece en el aviso de privacidad).
+// PENDIENTE: confirmar con Álvaro qué email quiere mostrar.
+export const CONTACTO_PRIVACIDAD = '[email de contacto pendiente]';

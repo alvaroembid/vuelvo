@@ -174,3 +174,10 @@ output { font-weight: 700; color: var(--color-primario); }
 .lista-semanas > li:first-child { border-top: 0; padding-top: 0; }
 .semana-titulo { font-weight: 700; font-size: .95rem; color: var(--color-primario-oscuro); }
 .chip-yo { align-self: flex-start; background: var(--color-crema); color: var(--color-primario-oscuro); border-radius: 999px; padding: 4px 10px; font-size: .88rem; font-weight: 600; }
+
+/* ---------- Fase 5: instalar, privacidad y cuenta ---------- */
+.pasos { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.texto-legal .tarjeta p, .texto-legal .tarjeta ul { margin: 0; line-height: 1.5; }
+.texto-legal .tarjeta ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.pie-legal { font-size: .85rem; margin-top: 6px; }
+.pie-legal a { color: var(--color-primario); }

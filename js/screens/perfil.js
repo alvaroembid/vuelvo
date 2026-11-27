@@ -1,6 +1,6 @@
 import { supabase } from '../supabase.js';
 import { pintar, escapar, aviso, toast, avatar, navegacion } from '../ui.js';
-import { leerPerfil, guardarPerfil, subirFoto, leerMisPueblos, anadirPueblo, quitarPueblo } from '../db.js';
+import { leerPerfil, guardarPerfil, subirFoto, leerMisPueblos, anadirPueblo, quitarPueblo, borrarMiCuenta } from '../db.js';
 import { montarBuscador } from '../buscador.js';
 
 export async function pantallaPerfil({ bienvenida = false } = {}) {
@@ -47,7 +47,14 @@ export async function pantallaPerfil({ bienvenida = false } = {}) {
 
       ${bienvenida ? '<a href="#/fechas" id="siguiente" class="boton" hidden>Siguiente: añadir mis fechas</a>' : ''}
 
-      <button id="salir" class="boton boton-secundario">Cerrar sesión</button>
+      ${bienvenida ? '' : `${tarjetaInstalar()}
+      <section class="tarjeta">
+        <h2>Tu cuenta</h2>
+        <a href="#/privacidad" class="boton-texto">Aviso de privacidad</a>
+        <button id="salir" class="boton boton-secundario">Cerrar sesión</button>
+        <button id="borrar-cuenta" class="boton boton-peligro">Borrar mi cuenta y todos mis datos</button>
+      </section>`}
+      ${bienvenida ? '<button id="salir" class="boton boton-secundario">Cerrar sesión</button>' : ''}
     </section>
     ${navegacion('perfil')}
   `);
@@ -128,4 +135,47 @@ export async function pantallaPerfil({ bienvenida = false } = {}) {
   });
 
   app.querySelector('#salir').addEventListener('click', () => supabase.auth.signOut());
+
+  app.querySelector('#instalar')?.addEventListener('click', async () => {
+    const aviso = window.__avisoInstalar;
+    if (!aviso) return;
+    aviso.prompt();
+    await aviso.userChoice;
+    window.__avisoInstalar = null;
+    app.querySelector('#instalar').hidden = true;
+  });
+
+  app.querySelector('#borrar-cuenta')?.addEventListener('click', async () => {
+    if (!confirm('¿Seguro que quieres borrar tu cuenta? Se borrarán tu perfil, tus pueblos, tus fechas y tus amistades. No se puede deshacer.')) return;
+    const escrito = prompt('Para confirmarlo, escribe BORRAR');
+    if ((escrito || '').trim().toUpperCase() !== 'BORRAR') { aviso(mensaje, 'No se ha borrado nada.'); return; }
+    aviso(mensaje, 'Borrando tu cuenta…');
+    try {
+      await borrarMiCuenta();
+      alert('Tu cuenta y todos tus datos se han borrado. ¡Gracias por haber usado Vuelvo!');
+    } catch (err) { aviso(mensaje, err.message, 'error'); }
+  });
+}
+
+// Instrucciones para instalar Vuelvo en la pantalla de inicio (no sale si ya está instalada).
+function tarjetaInstalar() {
+  const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (instalada) return '';
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  return `
+    <section class="tarjeta">
+      <h2>Instala Vuelvo en tu móvil</h2>
+      ${ios ? `
+        <ol class="pasos">
+          <li>Abre Vuelvo en <strong>Safari</strong>.</li>
+          <li>Pulsa el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
+          <li>Elige <strong>Añadir a pantalla de inicio</strong> y pulsa <strong>Añadir</strong>.</li>
+        </ol>` : `
+        <button id="instalar" class="boton" ${window.__avisoInstalar ? '' : 'hidden'}>Instalar Vuelvo</button>
+        <ol class="pasos">
+          <li>En <strong>Chrome</strong>, pulsa el menú <strong>⋮</strong> (arriba a la derecha).</li>
+          <li>Elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</li>
+        </ol>`}
+      <p class="nota">Tendrás el icono de Vuelvo como una app más.</p>
+    </section>`;
 }
