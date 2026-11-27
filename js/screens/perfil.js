@@ -31,6 +31,8 @@ export async function pantallaPerfil({ bienvenida = false } = {}) {
         </div>
         <label for="nombre">Tu nombre</label>
         <input id="nombre" maxlength="60" required value="${escapar(perfil.nombre)}" placeholder="Cómo te conocen en el pueblo" autocomplete="name" />
+        <label for="radio">Tu zona: amistades a <output id="radio-valor">${perfil.radio_km || 20}</output> km o menos de tus pueblos</label>
+        <input id="radio" type="range" min="5" max="100" step="5" value="${perfil.radio_km || 20}" />
         <button type="submit" class="boton">Guardar</button>
       </form>
 
@@ -51,6 +53,9 @@ export async function pantallaPerfil({ bienvenida = false } = {}) {
   `);
 
   const mensaje = app.querySelector('#mensaje');
+  app.querySelector('#radio').addEventListener('input', (e) => {
+    app.querySelector('#radio-valor').textContent = e.target.value;
+  });
 
   function pintarPueblos() {
     const ul = app.querySelector('#lista-pueblos');
@@ -92,7 +97,10 @@ export async function pantallaPerfil({ bienvenida = false } = {}) {
   app.querySelector('#form-perfil').addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
-      perfil = await guardarPerfil({ nombre: app.querySelector('#nombre').value.trim() });
+      perfil = await guardarPerfil({
+        nombre: app.querySelector('#nombre').value.trim(),
+        radio_km: Number(app.querySelector('#radio').value),
+      });
       aviso(mensaje, '');
       toast('Perfil guardado');
       pintarPueblos();

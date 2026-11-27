@@ -64,7 +64,9 @@ function reducirImagen(archivo, lado) {
 
 // ---------- Mis pueblos ----------
 export async function leerMisPueblos() {
-  const r = await supabase.from('pueblos_usuario').select('*').order('creado');
+  const usuario = await usuarioActual();
+  // Filtrar por mí: desde la fase 3 también se pueden leer los pueblos de mis amistades.
+  const r = await supabase.from('pueblos_usuario').select('*').eq('usuario_id', usuario.id).order('creado');
   return comprobar(r, 'No se han podido leer tus pueblos.');
 }
 
@@ -82,7 +84,9 @@ export async function quitarPueblo(id) {
 
 // ---------- Estancias ----------
 export async function leerMisEstancias({ desdeHoy = true } = {}) {
-  let q = supabase.from('estancias').select('*').order('desde');
+  const usuario = await usuarioActual();
+  // Filtrar por mí: desde la fase 3 también se pueden leer las fechas de mis amistades.
+  let q = supabase.from('estancias').select('*').eq('usuario_id', usuario.id).order('desde');
   if (desdeHoy) q = q.gte('hasta', hoyISO());
   return comprobar(await q, 'No se han podido leer tus fechas.');
 }
@@ -165,4 +169,18 @@ export async function quitarAmistad(otroId) {
   const [a, b] = [usuario.id, otroId].sort();
   const r = await supabase.from('amistades').delete().eq('usuario_a', a).eq('usuario_b', b);
   comprobar(r, 'No se ha podido quitar la amistad.');
+}
+
+// ---------- Zona (fase 4) ----------
+// Fechas y pueblos de mis amistades (la seguridad de Supabase solo deja ver los de amistades mutuas).
+export async function leerDatosAmistades(ids) {
+  if (!ids.length) return { estancias: [], pueblos: [] };
+  const [e, p] = await Promise.all([
+    supabase.from('estancias').select('*').in('usuario_id', ids).gte('hasta', hoyISO()).order('desde'),
+    supabase.from('pueblos_usuario').select('*').in('usuario_id', ids),
+  ]);
+  return {
+    estancias: comprobar(e, 'No se han podido leer las fechas de tus amistades.'),
+    pueblos: comprobar(p, 'No se han podido leer los pueblos de tus amistades.'),
+  };
 }

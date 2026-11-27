@@ -152,3 +152,25 @@ input[type="date"] { min-height: 46px; -webkit-appearance: none; appearance: non
 .amistad-nombre { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pantalla.centrada .avatar { margin-bottom: 4px; }
 .proximamente .boton { margin-top: 10px; }
+
+/* ---------- Fase 4: zona y coincidencias ---------- */
+input[type="range"] { padding: 0; border: 0; accent-color: var(--color-primario); height: 32px; }
+output { font-weight: 700; color: var(--color-primario); }
+.tarjeta a:not(.boton):not(.estancia) { color: var(--color-primario); font-weight: 600; }
+.vacio-texto { margin: 0; color: var(--color-suave); padding: 6px 0; }
+.lista-zona { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fila-zona { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; }
+.fila-zona.coincide { background: #fbeee6; }
+.fila-zona-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fila-zona-nombre { font-weight: 700; }
+.fila-zona-detalle { color: var(--color-suave); font-size: .92rem; }
+.fila-zona-fechas { color: var(--color-texto); font-size: .9rem; display: block; }
+.sello { background: var(--color-acento); color: #fff; font-size: .78rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.tarjeta-coincidencias { background: #fbeee6; border-color: #f0cdb8; }
+.lista-coincidencias { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lista-coincidencias li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.35; }
+.lista-semanas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.lista-semanas > li { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--color-borde); }
+.lista-semanas > li:first-child { border-top: 0; padding-top: 0; }
+.semana-titulo { font-weight: 700; font-size: .95rem; color: var(--color-primario-oscuro); }
+.chip-yo { align-self: flex-start; background: var(--color-crema); color: var(--color-primario-oscuro); border-radius: 999px; padding: 4px 10px; font-size: .88rem; font-weight: 600; }
