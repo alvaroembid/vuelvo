@@ -28,7 +28,7 @@ body {
 .cargando { text-align: center; color: var(--color-suave); margin-top: 40vh; }
 
 .pantalla.centrada { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding-top: 6vh; }
-.logo { width: 72px; height: 72px; }
+.logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 1px 3px rgba(60,40,20,.15); }
 h1 { margin: 4px 0 0; font-size: 1.8rem; }
 .lema { margin: 0 0 12px; color: var(--color-suave); }
 .nota { color: var(--color-suave); font-size: .95rem; }
@@ -126,7 +126,7 @@ legend { font-weight: 600; font-size: .95rem; padding: 0; margin-bottom: 8px; }
 input[type="date"] { min-height: 46px; -webkit-appearance: none; appearance: none; }
 
 .proximamente { flex-direction: row; align-items: flex-start; gap: 14px; background: var(--color-crema); border-color: transparent; }
-.proximamente .logo { width: 44px; height: 44px; flex-shrink: 0; }
+.proximamente .logo { width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0; }
 .proximamente .nota { margin-top: 4px; }
 
 #toast {

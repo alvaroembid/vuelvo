@@ -34,12 +34,7 @@ export function toast(texto) {
   t._temporizador = setTimeout(() => t.classList.remove('visible'), 2200);
 }
 
-export const logo = `
-<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-  <rect width="64" height="64" rx="14" fill="var(--color-primario)"/>
-  <path d="M40 50V24a10 10 0 0 0-20 0v8" fill="none" stroke="var(--color-crema)" stroke-width="6" stroke-linecap="round"/>
-  <path d="M12 28l8 9 8-9" fill="none" stroke="var(--color-crema)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
+export const logo = `<img class="logo" src="icons/icono-192.png" alt="" width="72" height="72" />`;
 
 export function avatar(perfil, tamano = 44) {
   const inicial = escapar((perfil?.nombre || '?').trim().charAt(0).toUpperCase() || '?');
