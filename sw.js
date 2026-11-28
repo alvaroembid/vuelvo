@@ -1,7 +1,7 @@
 // Service worker de Vuelvo: permite instalar la app y abrirla aunque falle la conexión.
 // Estrategia: primero la red (para tener siempre la última versión) y, si no hay, la copia guardada.
 // Los datos de Supabase no se guardan aquí: siempre se piden en directo.
-const VERSION = 'vuelvo-v1';
+const VERSION = 'vuelvo-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -24,7 +24,8 @@ self.addEventListener('fetch', (evento) => {
   evento.respondWith((async () => {
     const cache = await caches.open(VERSION);
     try {
-      const respuesta = await fetch(peticion);
+      // En lo propio se pregunta siempre al servidor si hay versión nueva (sin esperar a que caduque la copia).
+      const respuesta = await fetch(peticion, propia ? { cache: 'no-cache' } : {});
       if (respuesta.ok) cache.put(peticion, respuesta.clone());
       return respuesta;
     } catch (error) {
