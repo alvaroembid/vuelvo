@@ -54,6 +54,8 @@ input:focus { outline: 2px solid var(--color-primario); outline-offset: 1px; }
 .boton:disabled { opacity: .6; }
 .boton-secundario { background: #fff; color: var(--color-texto); border: 1px solid var(--color-borde); }
 .boton-secundario:active { background: #f0ede6; }
+.boton-google { background: #fff; color: var(--color-texto); border: 2px solid var(--color-primario, #3b6d11); font-size: 1.05rem; padding-block: 14px; }
+.boton-google:active { background: #f0ede6; }
 .boton-texto { font: inherit; background: none; border: 0; color: var(--color-primario); padding: 6px; cursor: pointer; }
 
 .separador { width: 100%; display: flex; align-items: center; gap: 10px; color: var(--color-suave); }

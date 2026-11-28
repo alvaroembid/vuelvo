@@ -12,6 +12,10 @@ export const GOOGLE_ACTIVADO = true;
 // (requiere configurar un servicio de correo propio en Supabase).
 export const CODIGO_ACTIVADO = false;
 
+// Acceso por email: apagado hasta tener un dominio propio y un correo (Resend),
+// porque el correo gratuito de Supabase solo envía emails a la persona dueña del proyecto.
+export const EMAIL_ACTIVADO = false;
+
 // Email de contacto para temas de privacidad (aparece en el aviso de privacidad).
 // PENDIENTE: confirmar con Álvaro qué email quiere mostrar.
 export const CONTACTO_PRIVACIDAD = 'alvaroembid@gmail.com';
