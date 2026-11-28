@@ -14,4 +14,4 @@ export const CODIGO_ACTIVADO = false;
 
 // Email de contacto para temas de privacidad (aparece en el aviso de privacidad).
 // PENDIENTE: confirmar con Álvaro qué email quiere mostrar.
-export const CONTACTO_PRIVACIDAD = '[email de contacto pendiente]';
+export const CONTACTO_PRIVACIDAD = 'alvaroembid@gmail.com';
